@@ -1,1 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#17130f">
+  <meta name="description" content="A cavern puzzle game about tracing fossil runes with an amber pantograph.">
+  <title>Amber Pantograph</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="game-shell">
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="Amber Pantograph home">
+        <span class="brand-mark" aria-hidden="true">◈</span>
+        <span>AMBER <b>PANTOGRAPH</b></span>
+      </a>
+      <div class="top-actions">
+        <label class="phase-picker" for="phase-select">EXPEDITION
+          <select id="phase-select" aria-label="Choose a phase"></select>
+        </label>
+        <button id="restart-button" class="icon-button" type="button" aria-label="Restart phase" title="Restart phase">↻</button>
+        <button id="sound-button" class="icon-button" type="button" aria-label="Toggle sound" title="Toggle sound">♫</button>
+      </div>
+    </header>
 
+    <section class="intro">
+      <div>
+        <p class="eyebrow" id="act-label">ACT I · CALIBRATION & CORE LINKAGES</p>
+        <h1 id="phase-title">First Engraving</h1>
+        <p id="phase-description" class="phase-description">Trace the rune. Wake the old machine.</p>
+      </div>
+      <div class="phase-counter"><span id="phase-number">01</span><i>/</i><span>30</span></div>
+    </section>
+
+    <section class="play-layout" aria-label="Game">
+      <div class="canvas-wrap">
+        <canvas id="game-canvas" width="960" height="540" aria-label="Amber Pantograph game field"></canvas>
+        <div id="toast" class="toast" role="status" aria-live="polite"></div>
+        <div id="win-overlay" class="win-overlay" hidden>
+          <div class="win-card">
+            <p class="eyebrow">RUNE RESTORED</p>
+            <h2 id="win-heading">The wall remembers.</h2>
+            <p id="win-copy">The fossil mural glows with amber light.</p>
+            <button id="next-button" class="primary-button" type="button">Next phase <span aria-hidden="true">→</span></button>
+          </div>
+        </div>
+      </div>
+
+      <aside class="side-panel">
+        <div class="panel-heading"><span class="status-dot"></span> LINKAGE STATUS <span id="machine-status">READY</span></div>
+        <div class="stat-row"><span>TRACE RATIO</span><strong id="ratio-value">1 : 2</strong></div>
+        <div class="stat-row"><span>NODE LOCKS</span><strong id="node-value">0 / 2</strong></div>
+        <div class="stat-row"><span>FLIP PULSE</span><strong id="pulse-value">0 / 3</strong></div>
+        <div class="pulse-meter" aria-label="Conveyor pulse meter"><span id="pulse-meter-fill"></span></div>
+        <div class="objective">
+          <p class="eyebrow">FIELD NOTE</p>
+          <p id="objective-copy">Reach each glowing tracer node and press <kbd>E</kbd> to lock it.</p>
+        </div>
+        <div class="controls">
+          <p class="eyebrow">CONTROLS</p>
+          <div><span class="key-group"><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd></span><span>Move the tracer</span></div>
+          <div><span class="key-group"><kbd>E</kbd></span><span>Lock a tracer node</span></div>
+          <div><span class="key-group"><kbd>SPACE</kbd></span><span>Pulse the linkage</span></div>
+          <div><span class="key-group"><kbd>R</kbd></span><span>Restart this phase</span></div>
+        </div>
+        <div class="belt-legend"><span class="belt-icon">⇄</span><span>Every third activation reverses the conveyors.</span></div>
+      </aside>
+    </section>
+
+    <footer class="footer">
+      <span>AN EXPEDITION INTO THE AMBER VEINS</span>
+      <span>MOVE <kbd>WASD</kbd> <b>·</b> LOCK <kbd>E</kbd> <b>·</b> PULSE <kbd>SPACE</kbd> <b>·</b> 3 ACTIVATIONS = BELT FLIP</span>
+    </footer>
+    <div class="mobile-controls" aria-label="Touch controls">
+      <button type="button" data-move="up" aria-label="Move up">↑</button>
+      <div><button type="button" data-move="left" aria-label="Move left">←</button><button type="button" data-move="down" aria-label="Move down">↓</button><button type="button" data-move="right" aria-label="Move right">→</button></div>
+      <button type="button" data-action="lock">LOCK NODE</button>
+      <button type="button" data-action="pulse">PULSE</button>
+    </div>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>
