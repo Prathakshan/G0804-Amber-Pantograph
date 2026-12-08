@@ -12,6 +12,10 @@ python -m http.server 8000
 
 Then open [http://localhost:8000](http://localhost:8000). No package installation or build step is required.
 
+## Deploy
+
+The `Deploy to GitHub Pages` workflow publishes the site on every push to `main`. Once its first run succeeds, open the live game at [https://prathakshan.github.io/G0804-Amber-Pantograph/](https://prathakshan.github.io/G0804-Amber-Pantograph/). In the repository's **Settings → Pages**, select **GitHub Actions** as the build and deployment source if Pages has not been enabled yet.
+
 ## Controls
 
 | Input | Action |
